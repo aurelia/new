@@ -25,3 +25,40 @@ jobs:
           node-version: ${{ matrix.node_version }}
       - run: npm install
       - run: npm test
+
+  pnpm-starter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm install --global pnpm@11.5.2
+      - name: Run the default TypeScript app with isolated dependencies
+        working-directory: ${{ runner.temp }}
+        run: |
+          node "$GITHUB_WORKSPACE/node_modules/makes/bin/makes.js" "$GITHUB_WORKSPACE" my-app -s app,vite,typescript,vitest
+          cd my-app
+          printf 'allowBuilds:\n  esbuild: true\n' > pnpm-workspace.yaml
+          pnpm install --no-frozen-lockfile
+          pnpm test
+          pnpm build
+
+          check_page() (
+            node node_modules/vite/bin/vite.js "$@" --host 127.0.0.1 --port 9000 --strictPort &
+            server=$!
+            trap 'kill "$server" 2>/dev/null || true; wait "$server" || true' EXIT
+            url=http://127.0.0.1:9000/
+            curl --fail --silent --show-error --retry 20 --retry-connrefused --retry-delay 1 "$url" -o /dev/null
+            # Vite can reload the first page after optimizing its dependencies.
+            for attempt in 1 2 3; do
+              if timeout 20s google-chrome --headless --no-first-run --user-data-dir="$RUNNER_TEMP/chrome-profile" --dump-dom "$url" > "$RUNNER_TEMP/page.html" &&
+                 grep -F '<div>Delete me</div>' "$RUNNER_TEMP/page.html"; then return 0; fi
+            done
+            cat "$RUNNER_TEMP/page.html"
+            return 1
+          )
+          check_page
+          check_page preview

@@ -22,13 +22,21 @@
   "dependencies": {
     "aurelia": /* @if latest */"latest"/* @endif *//* @if dev */"dev"/* @endif */,
     "@aurelia/router": /* @if latest */"latest"/* @endif *//* @if dev */"dev"/* @endif */,
+    // Compiled templates and HMR code import these packages directly, so the app can't rely on hoisting.
+    "@aurelia/kernel": /* @if latest */"latest"/* @endif *//* @if dev */"dev"/* @endif */,
+    "@aurelia/metadata": /* @if latest */"latest"/* @endif *//* @if dev */"dev"/* @endif */,
+    "@aurelia/runtime-html": /* @if latest */"latest"/* @endif *//* @if dev */"dev"/* @endif */,
     // @if browser-ie11
     "promise-polyfill": "^8.3.0",
     // @endif
   },
   "devDependencies": {
+    "@eslint/js": "^9.17.0",
     "eslint": "^9.17.0",
     "globals": "^15.14.0",
+    // @if !no-unit-tests
+    "@aurelia/platform-browser": /* @if latest */"latest"/* @endif *//* @if dev */"dev"/* @endif */,
+    // @endif
     "@aurelia/testing": /* @if latest */"latest"/* @endif *//* @if dev */"dev"/* @endif */,
     "stylelint": "^16.12.0",
     // @if css || tailwindcss
@@ -44,10 +52,10 @@
   "scripts": {
     "lint:js": "eslint \"src/**/*.{js,ts}\"/* @if !no-unit-tests */ \"test/**/*.{js,ts}\"/* @endif *//* @if playwright */ \"e2e/**/*.{js,ts}\"/* @endif */",
     // @if css || tailwindcss
-    "lint:css": "stylelint \"src/**/*.css\"",
+    "lint:css": "stylelint --allow-empty-input \"src/**/*.css\"",
     // @endif
     // @if sass
-    "lint:css": "stylelint \"src/**/*.scss\"",
+    "lint:css": "stylelint --allow-empty-input \"src/**/*.scss\"",
     // @endif
     "lint": "npm run lint:js && npm run lint:css",
     "pretest": "npm run lint",
