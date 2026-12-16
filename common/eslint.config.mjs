@@ -4,7 +4,6 @@ import babelParser from "@babel/eslint-parser";
 // @endif
 // @if typescript
 import tseslint from 'typescript-eslint';
-import tsParser from "@typescript-eslint/parser";
 // @endif
 import globals from "globals";
 
@@ -33,7 +32,7 @@ export default [
       parser: babelParser,
       // @endif
       // @if typescript
-      parser: tsParser,
+      parser: tseslint.parser,
       // @endif
       ecmaVersion: 2019,
       sourceType: "module",
