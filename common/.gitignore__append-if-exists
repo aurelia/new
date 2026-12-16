@@ -34,9 +34,6 @@ node_modules
 /dist
 /.nyc_output
 /coverage
-// @if parcel
-/.parcel-cache
-// @endif
 // @if dumber
 /index.html
 // @endif

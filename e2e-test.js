@@ -102,7 +102,6 @@ if (targetFeatures.length) {
 
 function getServerRegex(features) {
   if (features.includes('webpack')) return /Loopback: (\S+)/;
-  if (features.includes('parcel')) return /Server running at (\S+)/;
   if (features.includes('vite')) return /(http:\/\/\S+\/)/;
   return /Dev server is started at: (\S+)/;
 }
@@ -138,8 +137,6 @@ skeletons.forEach((features, i) => {
     console.log('-- npm run build');
     await run('npm run build', appFolder, null,
       (data, kill) => {
-        // Skip parcel warnings.
-        if (features.includes('parcel')) return;
         t.fail('build failed: ' + data.toString());
       }
     );

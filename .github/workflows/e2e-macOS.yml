@@ -16,22 +16,20 @@ jobs:
       fail-fast: false
       matrix:
         node_version:
-          - 20
+          - 26
         os:
           - macOS-latest
         target_features:
           - latest,webpack,babel
           - latest,webpack,typescript
-          - latest,parcel,babel
-          - latest,parcel,typescript
           - latest,dumber,babel
           - latest,dumber,typescript
           - latest,vite,babel
           - latest,vite,typescript
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - name: Use Node.js ${{ matrix.node_version }}
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node_version }}
       - run: npm install
