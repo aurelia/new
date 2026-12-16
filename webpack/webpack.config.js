@@ -27,7 +27,7 @@ const cssLoader = {
     modules: {
       // css-loader v7 changed namedExport to follow esModule (true).
       // But we need to set it to false in order to have consistent
-      // behaviour for vite/parcel/webpack skeletons.
+      // behaviour for vite/webpack skeletons.
       namedExport: false
     }
   }/* @endif */
