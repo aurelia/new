@@ -4,9 +4,6 @@
     "@aurelia/vite-plugin": /* @if latest */"latest"/* @endif *//* @if dev */"dev"/* @endif */,
     "vite": "^8.4.4",
     "vite-plugin-node-polyfills": "^0.28.0",
-    // @if babel
-    "vite-plugin-babel": "^1.7.3",
-    // @endif
     // @if typescript && plugin
     "vite-plugin-dts": "^5.1.2",
     // @endif

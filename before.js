@@ -1,12 +1,12 @@
 // Use "before" task to ask user to select a preset (to skip questionnaire).
 
 const PRESETS = {
-  'default-esnext': ['app', 'vite', 'babel', 'vitest'],
+  'default-esnext': ['app', 'vite', 'javascript', 'vitest'],
   'default-typescript': ['app', 'vite', 'typescript', 'vitest'],
-  'minimal-esnext': ['app', 'vite', 'babel', 'no-unit-tests', 'app-blank', 'css'],
+  'minimal-esnext': ['app', 'vite', 'javascript', 'no-unit-tests', 'app-blank', 'css'],
   'minimal-typescript': ['app', 'vite', 'typescript', 'no-unit-tests', 'app-blank', 'css'],
   'lean-modern-frontend': ['app', 'vite', 'typescript', 'vitest', 'tailwindcss', 'storybook', 'app-min'],
-  'default-esnext-plugin': ['plugin', 'vite', 'babel', 'shadow-dom', 'vitest'],
+  'default-esnext-plugin': ['plugin', 'vite', 'javascript', 'shadow-dom', 'vitest'],
   'default-typescript-plugin': ['plugin', 'vite', 'typescript', 'shadow-dom', 'vitest'],
 };
 
@@ -38,11 +38,11 @@ module.exports = async function({unattended, prompts, ansiColors}) {
       {
         value: 'default-esnext',
         title: 'Default ESNext Aurelia 2 App',
-        hint: 'Babel + Vite + Vitest with basic sample'
+        hint: 'Vite + Vitest, plain JavaScript with basic sample'
       }, {
         value: 'minimal-esnext',
         title: 'Minimal ESNext Aurelia 2 App',
-        hint: 'Vite + Babel, no tests, blank sample'
+        hint: 'Vite, plain JavaScript no tests, blank sample'
       }, {
         value: 'default-typescript',
         title: 'Default TypeScript Aurelia 2 App',
@@ -58,7 +58,7 @@ module.exports = async function({unattended, prompts, ansiColors}) {
       }, {
         value: 'default-esnext-plugin',
         title: 'Default ESNext Aurelia 2 Plugin',
-        hint: 'A basic Aurelia 2 plugin project with Babel, Vite and ShadowDOM'
+        hint: 'A basic Aurelia 2 plugin project with plain JavaScript, Vite and ShadowDOM'
       }, {
         value: 'default-typescript-plugin',
         title: 'Default TypeScript Aurelia 2 Plugin',

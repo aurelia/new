@@ -23,7 +23,7 @@ jobs:
         os:
           - ubuntu-latest
         target_features:
-          - latest,vite,babel
+          - latest,vite,javascript
           - latest,vite,typescript
     steps:
       - uses: actions/checkout@v7

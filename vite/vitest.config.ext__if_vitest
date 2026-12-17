@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { mergeConfig, defineConfig/* @if playwright */, configDefaults/* @endif */ } from "vitest/config";
-import viteConfig from "./vite.config.ts";
+import viteConfig from "./vite.config./* @if javascript */js/* @endif *//* @if typescript */ts/* @endif */";
 
 export default mergeConfig(
   viteConfig,
@@ -12,7 +12,7 @@ export default mergeConfig(
       exclude: [...configDefaults.exclude, "e2e/*"],
       // @endif
       root: fileURLToPath(new URL("./", import.meta.url)),
-      setupFiles: ["./test/setup./* @if babel */js/* @endif *//* @if typescript */ts/* @endif */"]
+      setupFiles: ["./test/setup./* @if javascript */js/* @endif *//* @if typescript */ts/* @endif */"]
     },
   }),
 );
