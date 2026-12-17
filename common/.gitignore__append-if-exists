@@ -34,9 +34,6 @@ node_modules
 /dist
 /.nyc_output
 /coverage
-// @if dumber
-/index.html
-// @endif
 // @if playwright
 /test-results
 /playwright-report

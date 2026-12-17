@@ -4,9 +4,7 @@
     [
       "@babel/preset-env", {
         "loose": true,
-        // @if !jest
         "modules": false,
-        // @endif
         "exclude": ["@babel/plugin-proposal-dynamic-import"]
       }
     ]

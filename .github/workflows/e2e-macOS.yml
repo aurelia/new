@@ -20,10 +20,6 @@ jobs:
         os:
           - macOS-latest
         target_features:
-          - latest,webpack,babel
-          - latest,webpack,typescript
-          - latest,dumber,babel
-          - latest,dumber,typescript
           - latest,vite,babel
           - latest,vite,typescript
     steps:

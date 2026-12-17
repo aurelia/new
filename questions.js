@@ -13,12 +13,11 @@ module.exports = [
       {value: 'dev', title: 'Dev (nightly)', hint: 'Target nightly development release'},
     ]
   },
+  // Currently this question is not visible to end user because there is only one option.
   {
     message: 'Which bundler would you like to use?',
     choices: [
       {value: 'vite', title: 'Vite', hint: 'Next Generation Frontend Tooling.'},
-      {value: 'webpack', title: 'Webpack', hint: 'A powerful and popular bundler for modern JavaScript apps.'},
-      {if: 'app', value: 'dumber', title: 'Dumber', hint: 'A dumb JavasScript bundler, dumber than you and me. The successor of Aurelia CLI built-in bundler.'},
     ]
   },
   {
@@ -57,7 +56,6 @@ module.exports = [
     message: 'What unit testing framework to use?',
     choices: [
       {value: 'no-unit-tests', title: 'None', hint: 'No unit testing'},
-      {if: '!vite', value: 'jest', title: 'Jest', hint: 'Runs in Node.js, simulates browser by default, with a focus on simplicity.'},
       {if: 'vite', value: 'vitest', title:'Vitest', hint: 'A Vite-native testing framework.'}
     ]
   },
@@ -73,7 +71,7 @@ module.exports = [
     message: 'Do you want to add Storybook?',
     choices: [
       {title: 'No'},
-      {if: 'vite || webpack', value: 'storybook', title: 'Yes', hint: 'Add Storybook for component development and testing (requires Vite or Webpack)'}
+      {if: 'vite', value: 'storybook', title: 'Yes', hint: 'Add Storybook for component development and testing'}
     ]
   },
   {
