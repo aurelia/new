@@ -71,6 +71,8 @@ function run(command, cwd, dataCB, errorCB) {
     });
     proc.stderr.on('data', data => {
       process.stderr.write(data);
+      // Skip Vite warning on plugin performance.
+      if (data.toString().includes('[PLUGIN_TIMINGS]')) return;
       if (errorCB) {
         errorCB(data, () => {
           console.log(`-- kill "${command}"`);
