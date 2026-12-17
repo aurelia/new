@@ -62,7 +62,7 @@ export default defineConfig({
     port: 9000,
   },
   // @endif
-  esbuild: {
+  oxc: {
     target: 'es2022'
   },
   // @if plugin
@@ -73,7 +73,7 @@ export default defineConfig({
       formats: ['es'],
       fileName: 'index',
     },
-    rollupOptions: {
+    rolldownOptions: {
       // Add all 3rd party dependencies here to avoid bundling.
       external: [/@aurelia\/\w+/, 'aurelia'],
     },

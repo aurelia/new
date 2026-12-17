@@ -1,6 +1,6 @@
 {
   "devDependencies": {
-    "@playwright/test": "^1.49.1",
+    "@playwright/test": "^1.66.0",
   },
   "scripts": {
     "test:e2e": "playwright test"

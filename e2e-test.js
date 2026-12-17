@@ -4,7 +4,7 @@
 // it's not automatically triggered by "npm version patch".
 // Have to run "npm run test:e2e" manually before a release.
 
-const spawn = require('cross-spawn');
+const {spawn} = require('cross-spawn');
 const fs = require('fs');
 const path = require('path');
 const test = require('ava');

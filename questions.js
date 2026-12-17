@@ -6,11 +6,13 @@ module.exports = [
       { value: 'plugin', title: 'Plugin', hint: 'An Aurelia 2 plugin project' },
     ]
   },
+  // Currently this question is not visible to end user because there is only one option.
   {
     message: 'What Aurelia 2 release would you like to use?',
     choices: [
       {value: 'latest', title: 'Latest', hint: 'Target latest v2.x.x release'},
-      {value: 'dev', title: 'Dev (nightly)', hint: 'Target nightly development release'},
+      // dev release is far behind latest release, so we don't recommend it for now.
+      // {value: 'dev', title: 'Dev (nightly)', hint: 'Target nightly development release'},
     ]
   },
   // Currently this question is not visible to end user because there is only one option.
