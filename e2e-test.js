@@ -4,7 +4,7 @@
 // it's not automatically triggered by "npm version patch".
 // Have to run "npm run test:e2e" manually before a release.
 
-const spawn = require('cross-spawn');
+const {spawn} = require('cross-spawn');
 const fs = require('fs');
 const path = require('path');
 const test = require('ava');
@@ -71,10 +71,8 @@ function run(command, cwd, dataCB, errorCB) {
     });
     proc.stderr.on('data', data => {
       process.stderr.write(data);
-      // Skip webpack5 deprecation warning.
-      if (data.toString().toLowerCase().includes('deprecation')) return;
-      // Skip BABEL warning (used by dumber bundler) when reading @aurelia/runtime-html
-      if (data.toString().includes('The code generator has deoptimised the styling')) return;
+      // Skip Vite warning on plugin performance.
+      if (data.toString().includes('[PLUGIN_TIMINGS]')) return;
       if (errorCB) {
         errorCB(data, () => {
           console.log(`-- kill "${command}"`);
@@ -101,9 +99,8 @@ if (targetFeatures.length) {
 }
 
 function getServerRegex(features) {
-  if (features.includes('webpack')) return /Loopback: (\S+)/;
-  if (features.includes('vite')) return /(http:\/\/\S+\/)/;
-  return /Dev server is started at: (\S+)/;
+  // if (features.includes('vite'))
+  return /(http:\/\/\S+\/)/;
 }
 
 const skeletons = allSkeletons.filter(features =>
@@ -155,8 +152,7 @@ skeletons.forEach((features, i) => {
       kill();
     };
 
-    // Webpack5 now prints Loopback: http://localhost:5000 in stderr!
-    await run('npm start', appFolder, runE2e, runE2e);
+    await run('npm start', appFolder, runE2e);
 
     if (features.includes('playwright')) {
       console.log('-- npx playwright test --project chromium');

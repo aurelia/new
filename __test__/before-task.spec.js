@@ -23,7 +23,7 @@ test('"before" task can select default-esnext preset', async t => {
   const result = await before({unattended: false, prompts});
   t.deepEqual(result, {
     silentQuestions: true,
-    preselectedFeatures: ['app', 'vite', 'babel', 'vitest']
+    preselectedFeatures: ['app', 'vite', 'javascript', 'vitest']
   });
 });
 
@@ -55,7 +55,7 @@ test('"before" task can select minimal-esnext preset', async t => {
   const result = await before({unattended: false, prompts});
   t.deepEqual(result, {
     silentQuestions: true,
-    preselectedFeatures: ['app', 'vite', 'babel', 'no-unit-tests', 'app-blank', 'css']
+    preselectedFeatures: ['app', 'vite', 'javascript', 'no-unit-tests', 'app-blank', 'css']
   });
 });
 
@@ -99,7 +99,7 @@ test('"before" task can select default-esnext-plugin preset', async t => {
   const result = await before({ unattended: false, prompts });
   t.deepEqual(result, {
     silentQuestions: true,
-    preselectedFeatures: ['plugin', 'vite', 'babel', 'shadow-dom', 'vitest']
+    preselectedFeatures: ['plugin', 'vite', 'javascript', 'shadow-dom', 'vitest']
   });
 });
 

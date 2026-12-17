@@ -20,9 +20,9 @@ Use the preset picker to quickly choose a profile, including **Lean Modern Front
 
 When customizing an application project, you can also skip the local dev server setup. This keeps the scaffold focused on production builds and omits `npm start` plus bundler-specific dev server configuration where that server is separable.
 
-## Plugin projects (Vite + Webpack)
+## Plugin projects
 
-Plugin templates support Vite or Webpack. The Vite plugin build uses Vite's library mode (Rollup under the hood) and injects component CSS into the JS bundle so consumers don't need to import a separate CSS file. The dev-app still runs on the selected bundler for local testing.
+Plugin templates support Vite. The Vite plugin build uses Vite's library mode (Rollup under the hood) and injects component CSS into the JS bundle so consumers don't need to import a separate CSS file. The dev-app still runs on the selected bundler for local testing.
 
 ## Development
 
@@ -50,8 +50,8 @@ npm run test:e2e
 Always target a subset of skeletons, use env variable `TARGET_FEATURES`.
 
 ```bash
-# only test skeletons using webpack and typescript features.
-npx cross-env TARGET_FEATURES=webpack,typescript npm run test:e2e
+# only test skeletons using typescript features.
+npx cross-env TARGET_FEATURES=typescript npm run test:e2e
 ```
 
 ## Local development

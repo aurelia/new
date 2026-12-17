@@ -1,7 +1,4 @@
 import eslint from "@eslint/js";
-// @if babel
-import babelParser from "@babel/eslint-parser";
-// @endif
 // @if typescript
 import tseslint from 'typescript-eslint';
 // @endif
@@ -23,18 +20,10 @@ export default [
         ...globals.nodeBuiltin,
         ...globals.browser,
         ...globals.node,
-        // @if jest
-        ...globals.jest,
-        // @endif
       },
-
-      // @if babel
-      parser: babelParser,
-      // @endif
       // @if typescript
       parser: tseslint.parser,
       // @endif
-      ecmaVersion: 2019,
       sourceType: "module",
     },
   }
