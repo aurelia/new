@@ -1,4 +1,5 @@
 // Use "before" task to ask user to select a preset (to skip questionnaire).
+const semver = require('semver');
 
 const PRESETS = {
   'default-esnext': ['app', 'vite', 'javascript', 'vitest'],
@@ -10,21 +11,15 @@ const PRESETS = {
   'default-typescript-plugin': ['plugin', 'vite', 'typescript', 'shadow-dom', 'vitest'],
 };
 
-const REQUIRE_NODEJS_VESION = [18, 0, 0];
+const REQUIRE_NODEJS_VESION = "^22.22.2 || ^24.15.0 || >=26.0.0";
 
 function isNodejsOutdated() {
-  const version = process.version.slice(1).split('.');
-  for (let i = 0; i < 3; i++) {
-    const actual = version[i];
-    const required = REQUIRE_NODEJS_VESION[i];
-    if (actual > required) return false;
-    if (actual < required) return true;
-  }
-  return false;
+  const version = process.version.slice(1);
+  return !semver.satisfies(version, REQUIRE_NODEJS_VESION);
 }
 
 if (isNodejsOutdated()) {
-  console.error('\x1b[31m' + `Aurelia 2 requires at least Nodejs v${REQUIRE_NODEJS_VESION.join('.')}. Your Nodejs version is ${process.version}. Please install latest version from https://nodejs.org` + '\x1b[0m');
+  console.error('\x1b[31m' + `Aurelia 2 requires at least Nodejs v22 (${REQUIRE_NODEJS_VESION}). Your Nodejs version is ${process.version}. Please install latest version from https://nodejs.org` + '\x1b[0m');
   process.exit(1);
 }
 
