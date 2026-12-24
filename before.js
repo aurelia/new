@@ -19,13 +19,33 @@ function isNodejsOutdated() {
 }
 
 if (isNodejsOutdated()) {
-  console.error('\x1b[31m' + `Aurelia 2 requires at least Nodejs v22 (${REQUIRE_NODEJS_VESION}). Your Nodejs version is ${process.version}. Please install latest version from https://nodejs.org` + '\x1b[0m');
+  console.error(`\x1b[31mAurelia 2 requires at least Nodejs v22 (${REQUIRE_NODEJS_VESION}). Your Nodejs version is ${process.version}. Please install latest version from https://nodejs.org\x1b[0m`);
   process.exit(1);
 }
 
-module.exports = async function({unattended, prompts, ansiColors}) {
+const REMOVED_FEATURES = ['webpack', 'parcel', 'dumber', 'jest'];
+
+module.exports = async function({unattended, preselectedFeatures, prompts, ansiColors}) {
   // don't ask when running in silent mode.
-  if (unattended) return;
+  if (unattended) {
+    const cleanedFeatures = [];
+    for (let feature of preselectedFeatures) {
+      if (feature === 'babel') {
+        console.warn("\x1b[33mChoice 'babel' was deprecated, it has been changed to 'javascript'.\x1b[0m");
+        feature = 'javascript';
+      }
+      if (REMOVED_FEATURES.includes(feature)) {
+        console.error(`\x1b[31mChoice '${feature}' was removed, please run custom mode again to view latest choices.\x1b[0m`);
+        process.exit(1);
+      }
+
+      cleanedFeatures.push(feature);
+    }
+    return {
+      silentQuestions: true, // skip following questionnaire
+      preselectedFeatures: cleanedFeatures
+    };
+  }
 
   const preset = await prompts.select({
     message: 'Would you like to use the default setup or customize your choices?',
@@ -66,11 +86,11 @@ module.exports = async function({unattended, prompts, ansiColors}) {
   });
 
   if (preset) {
-    const preselectedFeatures = PRESETS[preset];
-    if (preselectedFeatures) {
+    const features = PRESETS[preset];
+    if (features) {
       return {
         silentQuestions: true, // skip following questionnaire
-        preselectedFeatures
+        preselectedFeatures: features
       };
     }
   }
