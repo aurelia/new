@@ -1,15 +1,32 @@
 const test = require('ava');
 const before = require('../before');
 
-test('"before" task does nothing in unattended mode', async t => {
+test('"before" task passes through features in unattended mode', async t => {
   const prompts = {
     select() {
       t.fail('should not call me');
     }
   };
 
-  const result = await before({unattended: true, prompts});
-  t.is(result, undefined);
+  const result = await before({unattended: true, preselectedFeatures: ['a', 'b'], prompts});
+  t.deepEqual(result, {
+    silentQuestions: true,
+    preselectedFeatures: ['a', 'b']
+  });
+});
+
+test('"before" task replaces babel with javascript in unattended mode', async t => {
+  const prompts = {
+    select() {
+      t.fail('should not call me');
+    }
+  };
+
+  const result = await before({unattended: true, preselectedFeatures: ['app', 'babel'], prompts});
+  t.deepEqual(result, {
+    silentQuestions: true,
+    preselectedFeatures: ['app', 'javascript']
+  });
 });
 
 test('"before" task can select default-esnext preset', async t => {
