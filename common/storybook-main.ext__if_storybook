@@ -1,4 +1,3 @@
-/* @if vite */
 import type { StorybookConfig } from 'storybook/internal/types';
 import { mergeConfig, type InlineConfig } from 'vite';
 
@@ -27,22 +26,3 @@ const config: StorybookConfig & { viteFinal?: (config: InlineConfig, options: { 
 };
 
 export default config;
-/* @endif */
-/* @if webpack */
-const config = {
-  stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
-  addons: [
-    "@storybook/addon-links"
-  ],
-  framework: {
-    name: '@aurelia/storybook',
-    options: {},
-  },
-  core: {
-    builder: '@storybook/builder-webpack5',
-  },
-  docs: {},
-};
-
-export default config;
-/* @endif */ 

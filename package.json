@@ -4,17 +4,20 @@
   "version": "0.2.0",
   "description": "This package.json file is not needed by 'makes'. We use package.json to setup our tests and changelog.",
   "license": "MIT",
+  "dependencies": {
+    "semver": "^7.8.6"
+  },
   "devDependencies": {
     "ava": "^3.15.0",
-    "cross-env": "^7.0.3",
-    "cross-spawn": "^7.0.3",
-    "glob": "^10.3.1",
-    "makes": "^3.2.0",
-    "npm-check-updates": "^16.10.13",
-    "semver": "^7.5.3",
-    "standard-changelog": "^3.0.0",
+    "cross-env": "^10.1.0",
+    "cross-spawn": "^8.0.0",
+    "glob": "^15.0.5",
+    "makes": "^4.0.0",
+    "npm-check-updates": "^23.1.1",
+    "semver": "^7.8.6",
+    "standard-changelog": "^8.1.0",
     "tree-kill": "^1.2.2",
-    "vinyl": "^3.0.0"
+    "vinyl": "^3.0.1"
   },
   "scripts": {
     "check-upgrade": "node check-upgrade.js",

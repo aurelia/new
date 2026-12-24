@@ -1,4 +1,3 @@
-/* @if vite */
 import { WelcomePage } from './welcome-page';
 
 const meta = {
@@ -37,18 +36,3 @@ export const LongMessage = {
     message: 'Welcome to this comprehensive demonstration of Aurelia 2 components in Storybook!'
   }
 };
-/* @endif */
-/* @if webpack */
-import { WelcomePage } from './welcome-page';
-
-export default {
-  title: 'WelcomePage',
-  component: WelcomePage,
-};
-
-export const Default = () => ({
-  Component: WelcomePage,
-  template: '<welcome-page></welcome-page>',
-  props: {}
-});
-/* @endif */ 

@@ -1,4 +1,3 @@
-/* @if vite */
 import { MyApp } from './my-app';
 
 const meta = {
@@ -37,18 +36,3 @@ export const NoArgs = {
     template: `<my-app></my-app>`
   })
 };
-/* @endif */
-/* @if webpack */
-import { MyApp } from './my-app';
-
-export default {
-  title: 'MyApp',
-  component: MyApp,
-};
-
-export const Default = () => ({
-  Component: MyApp,
-  template: '<my-app></my-app>',
-  props: {}
-});
-/* @endif */ 

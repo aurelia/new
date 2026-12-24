@@ -1,9 +1,6 @@
 import { defineConfig } from 'vite';
 import { nodePolyfills } from 'vite-plugin-node-polyfills'
 import aurelia from '@aurelia/vite-plugin';
-// @if babel
-import babel from 'vite-plugin-babel';
-// @endif
 // @if tailwindcss
 import tailwindcss from '@tailwindcss/vite';
 // @endif
@@ -62,18 +59,18 @@ export default defineConfig({
     port: 9000,
   },
   // @endif
-  esbuild: {
+  oxc: {
     target: 'es2022'
   },
   // @if plugin
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/index./* @if babel */js/* @endif *//* @if typescript */ts/* @endif */'),
+      entry: resolve(__dirname, 'src/index./* @if javascript */js/* @endif *//* @if typescript */ts/* @endif */'),
       // Generate ESM dist file only.
       formats: ['es'],
       fileName: 'index',
     },
-    rollupOptions: {
+    rolldownOptions: {
       // Add all 3rd party dependencies here to avoid bundling.
       external: [/@aurelia\/\w+/, 'aurelia'],
     },
@@ -93,9 +90,6 @@ export default defineConfig({
       defaultShadowOptions: { mode: 'open' },
       // @endif
     }),
-    // @if babel
-    babel(),
-    // @endif
     // @if tailwindcss
     tailwindcss(),
     // @endif
